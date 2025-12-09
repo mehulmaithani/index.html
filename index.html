@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Shruti</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #f5e7d4; /* Coffee cream */
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+    #starter-screen, #card-screen, #beauty-screen, #gallery-screen {
+        display: none;
+        padding: 30px;
+    }
+
+    .button {
+        background-color: magenta;
+        color: white;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    img {
+        max-width: 90%;
+        border-radius: 15px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<div id="starter-screen">
+    <h2>🎉🎉 POP! POP! 🎉🎉</h2>
+    <h3>Balloons rising... 🎈🎈</h3>
+    <p>The surprise is loading...</p>
+</div>
+
+<div id="card-screen">
+    <h2><b>Happy Birthday to Shruti</b></h2>
+    <h3><b>Bandariya 🐒🐒</b></h3>
+    <p><b>I hope your day will be full of happiness and joy.<br>
+    Wishing you a good and prosperous year ahead.<br>
+    Again, Happy Birthday to you!</b></p>
+    <button class="button" onclick="openBeauty()">Click here to continue</button>
+</div>
+
+<div id="beauty-screen">
+    <h2>On your birthday, let's celebrate your beauty 💖</h2>
+    <button class="button" onclick="openGallery()">Click here to continue</button>
+</div>
+
+<div id="gallery-screen">
+    <h2>Your Beautiful Moments ✨</h2>
+    <img id="photo" src="" alt="photo" />
+    <br>
+    <button class="button" onclick="nextPhoto()">Next</button>
+</div>
+
+<script>
+let photos = [
+    "IMAGE1.jpg",
+    "IMAGE2.jpg",
+    "IMAGE3.jpg",
+    "IMAGE4.jpg",
+    "IMAGE5.jpg",
+    "IMAGE6.jpg",
+    "IMAGE7.jpg",
+    "IMAGE8.jpg",
+    "IMAGE9.jpg"
+];
+
+let index = 0;
+
+function startAnimations() {
+    document.getElementById("starter-screen").style.display = "block";
+
+    setTimeout(() => {
+        document.getElementById("starter-screen").style.display = "none";
+        document.getElementById("card-screen").style.display = "block";
+    }, 3000);
+}
+
+function openBeauty() {
+    document.getElementById("card-screen").style.display = "none";
+    document.getElementById("beauty-screen").style.display = "block";
+}
+
+function openGallery() {
+    document.getElementById("beauty-screen").style.display = "none";
+    document.getElementById("gallery-screen").style.display = "block";
+    document.getElementById("photo").src = photos[index];
+}
+
+function nextPhoto() {
+    index++;
+    if (index >= photos.length) index = 0;
+    document.getElementById("photo").src = photos[index];
+}
+
+window.onload = startAnimations;
+</script>
+
+</body>
+</html>
